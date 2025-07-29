@@ -1,19 +1,12 @@
-<script setup lang="ts">
-    import "98.css";
-    import { defineComponent, ref } from "vue";
-    import Vue3DraggableResizable from "vue3-draggable-resizable";
-
-    const props = defineProps(['title', 'minw', 'draggable']);
-
-</script>
-
 <template>
     <Vue3DraggableResizable
+    ref="window"
     :init-w="200"
     :min-w="props.minw"
     :min-h="65"
     :handles="['br']"
     :draggable="draggable"
+    @click="emit('onFocus')"
     >
         <div class="window">
             <div class="title-bar">
@@ -30,6 +23,16 @@
         </div>
     </Vue3DraggableResizable>
 </template>
+
+<script setup lang="ts">
+    import "98.css";
+    import Vue3DraggableResizable from "vue3-draggable-resizable";
+
+    const props = defineProps(['title', 'minw', 'draggable']);
+
+    const emit = defineEmits(['onFocus', 'hide', 'close']);
+
+</script>
 
 <style scoped>
     

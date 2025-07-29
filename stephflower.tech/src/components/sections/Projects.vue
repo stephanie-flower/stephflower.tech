@@ -5,6 +5,7 @@
     import Swordle from './Projects/Swordle.vue';
     import Website from './Projects/Website.vue';
     import Burble from './Projects/Burble.vue';
+    import Pilk from './Projects/Pilk.vue';
     import { ref } from 'vue';
     import Toolbar from '../Toolbar.vue';
 
@@ -26,6 +27,12 @@
             name : 'burble',
             open : () => { changeContent('burble'); },
             component : Burble,
+        },
+        {
+            title : "Pilk.uk",
+            name : 'pilk',
+            open : () => { changeContent('pilk'); } ,
+            component: Pilk,
         },
     ];
 

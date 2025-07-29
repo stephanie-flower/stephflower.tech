@@ -9,7 +9,7 @@
 
     <div class="content">
         <menu role="tablist">
-            <li role="tab" aria-selected="true" v-for="item in tabs"><a>{{ item }}</a></li>
+            <li role="tab" aria-selected="true" v-for="item in tabs" :key="item"><a>{{ item }}</a></li>
         </menu>
         <div class="window" role="tabpanel">
             <div class="window-body">
@@ -24,8 +24,8 @@
                         &nbsp; &nbsp; 20.05.2000 <br>
                         <br>
                         Registered to: <br>
-                        &nbsp; &nbsp; Motorola Solutions <br>
-                        &nbsp; &nbsp; Graduate Frontend Developer <br>
+                        &nbsp; &nbsp; Pilksoft Interactive <br>
+                        &nbsp; &nbsp; Frontend Developer <br>
                         <br>
                         Computer: <br>
                         &nbsp; &nbsp; GenuineIntel <br>

@@ -1,3 +1,58 @@
+<template>
+
+  <div v-if="!isMobile">
+
+    <div class="desktopIcons">
+
+      <DesktopIcon v-for="icon in applications"
+        :key="icon.title"
+        @open="applicationOpenFn(icon.id)" 
+        :image="icon.image" 
+        :title="icon.title" 
+      />
+
+    </div>
+
+    <Window v-for="app in applications"
+      class="app"
+      :class="{ focused: focusedWindow === app.id }"
+      :key="app.id"
+      @close="applicationCloseFn(app.id)"
+      @hide="applicationCloseFn(app.id, true)" 
+      v-show="windows[app.id].value"
+      :title="app.title"
+      :minw="app.minw"
+      @on-focus="focusedWindow = app.id">
+      <component :is="app.cont" />
+    </Window>
+
+    <Window
+     v-if="startMenuApps.minesweeper.value"
+     :title="'Minesweeper'" 
+     @close="() => { startMenuApps['minesweeper'].value = false; taskbarStartMenuApps['minesweeper'].value = false }"
+     @open="() => { startMenuApps['minesweeper'].value = true;  taskbarStartMenuApps['minesweeper'].value = true }"
+     :minw="310">
+      <Minesweeper />   
+    </Window>
+
+    <BonziBuddy v-if="bonziBuddy" />
+
+    <TaskBar 
+      :taskBarWindows="applications"
+      :showWindows="taskbars"
+      :showMinesweeper="taskbarStartMenuApps['minesweeper'].value"
+      @toggle="toggleVisibleAppFn($event)"
+      @minesweeper="() => { startMenuApps['minesweeper'].value = true; taskbarStartMenuApps['minesweeper'].value = true }"
+      @toggleMinesweeper="() => { startMenuApps['minesweeper'].value = !startMenuApps['minesweeper'].value }" />
+
+  </div>
+
+  <div class="fullscreen" v-else>
+    <MobileVer />
+  </div>
+
+</template>
+
 <script setup lang="ts">
 import Window from './components/Window.vue';
 import TaskBar from './components/TaskBar.vue';
@@ -6,7 +61,7 @@ import About from './components/sections/About.vue';
 import Contact from './components/sections/Contact.vue';
 import Projects from './components/sections/Projects.vue';
 import Skills from './components/sections/Skills.vue';
-import { ref, type Ref } from 'vue';
+import { ref, type Ref, computed } from 'vue';
 import BonziBuddy from './components/sections/BonziBuddy.vue';
 import MobileVer from './components/MobileVer.vue';
 import Minesweeper from './components/apps/Minesweeper.vue';
@@ -18,6 +73,8 @@ import Minesweeper from './components/apps/Minesweeper.vue';
     minw:  number;
     cont:  typeof About;
   }
+
+  const focusedWindow: Ref<string | null> = ref(null);
 
   const applicationOpenFn = (id: string) => {
     windows[id].value = true;
@@ -85,62 +142,13 @@ import Minesweeper from './components/apps/Minesweeper.vue';
 
   const bonziBuddy: boolean = false;
 
-  const screenSize = { width: screen.width, height: screen.height };
-  //const isMobile = screenSize.width < 1350;
-  const isMobile = false; //debug
+  const screenSize = computed(() => {
+    return { width: screen.width, height: screen.height };
+  });
+  const isMobile = computed(() => {
+    return screenSize.value.width < 1080;
+  });
 </script>
-
-<template>
-
-  <div v-if="!isMobile">
-
-    <div class="desktopIcons">
-
-      <DesktopIcon v-for="icon in applications"
-        :key="icon.title"
-        @open="applicationOpenFn(icon.id)" 
-        :image="icon.image" 
-        :title="icon.title" 
-      />
-
-    </div>
-
-    <Window v-for="app in applications"
-      :key="app.id"
-      @close="applicationCloseFn(app.id)"
-      @hide="applicationCloseFn(app.id, true)" 
-      v-show="windows[app.id].value"
-      :title="app.title"
-      :minw="app.minw">
-      <component :is="app.cont" />
-    </Window>
-
-    <Window
-     v-if="startMenuApps.minesweeper.value"
-     :title="'Minesweeper'" 
-     @close="() => { startMenuApps['minesweeper'].value = false; taskbarStartMenuApps['minesweeper'].value = false }"
-     @open="() => { startMenuApps['minesweeper'].value = true;  taskbarStartMenuApps['minesweeper'].value = true }"
-     :minw="310">
-      <Minesweeper />   
-    </Window>
-
-    <BonziBuddy v-if="bonziBuddy" />
-
-    <TaskBar 
-      :taskBarWindows="applications"
-      :showWindows="taskbars"
-      :showMinesweeper="taskbarStartMenuApps['minesweeper'].value"
-      @toggle="toggleVisibleAppFn($event)"
-      @minesweeper="() => { startMenuApps['minesweeper'].value = true; taskbarStartMenuApps['minesweeper'].value = true }"
-      @toggleMinesweeper="() => { startMenuApps['minesweeper'].value = !startMenuApps['minesweeper'].value }" />
-
-  </div>
-
-  <div v-else>
-    <MobileVer />
-  </div>
-
-</template>
 
 <style scoped>
   .desktopIcons {
@@ -149,6 +157,20 @@ import Minesweeper from './components/apps/Minesweeper.vue';
     display: grid;
     top: 0;
     left: 0;
+  }
+
+  .fullscreen {
+    width: 100%;
+    height: 100%;
+  }
+
+  .app {
+    position: absolute;
+    z-index: 1000;
+  }
+
+  .focused {
+    z-index: 1001;
   }
 
 </style>

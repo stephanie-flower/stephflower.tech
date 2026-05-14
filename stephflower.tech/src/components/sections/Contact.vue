@@ -3,6 +3,28 @@
   import Toolbar from '../Toolbar.vue';
   import Sep from '../Sep.vue';
   import ContactWebpage from './ContactWebpage.vue';
+  import { ref, computed } from 'vue';
+
+  export type Page = 'home' | 'pilk';
+
+  const urls: Record<Page, string> = {
+	'home': 'https://www.stephflower.tech/contactme.html',
+	'pilk': 'https://pilk.uk/'
+  }
+
+  const currentURL = computed((): string => {
+	return urls[display.value];
+});
+
+  const display = ref<Page>('home');
+
+	function selectPage(page: Page) {
+		display.value = page;
+	}
+
+	function goBack() {
+		display.value = 'home';
+	}
 
 </script>
 
@@ -13,7 +35,7 @@
             <div class="toolbar">
                 <div class="btns">
                     <Sep />
-                    <div> <img src="/explorer/back.png" /> Back </div>
+                    <div @click="goBack"> <img src="/explorer/back.png" /> Back </div>
                     <div> <img src="/explorer/forward.png" /> Forward </div>
                     <div> <img src="/explorer/stop.png" /> Stop </div>
                     <div> <img src="/explorer/refresh.png" /> Refresh </div>
@@ -38,13 +60,14 @@
             <div class="address-input">
                 <div class="address-start">
                     <img src="/explorer/iepage.png" />
-                    <div>https://www.stephflower.tech/contactme.html</div>
+                    <div>{{ currentURL }}</div>
                 </div>
                 <div class="address-btn">▼</div>
             </div>
         </div>
     </fieldset>
-    <ContactWebpage />
+    <ContactWebpage v-if="display === 'home'" @select="selectPage" />
+	<iframe v-if="display === 'pilk'" src="https://pilk.uk/" class="frame"/>
     <div class="status-bar">
             <p class="status-bar-field"><img src="/explorer/iepage.png" /></p>
             <p class="status-bar-field"></p>
@@ -54,6 +77,11 @@
 </template>
 
 <style scoped>
+
+.frame {
+	width: 100%;
+	height: 70vh;
+}
 
 .status-bar-field {
     display: flex;
@@ -133,13 +161,12 @@ fieldset {
 .address-input .address-start {
     display: flex;
     flex-direction: row;
-    justify-content: space-between;
     align-items: center;
     width: 234px;
 }
 
 .address-input img {
-    padding-left: 2px;
+    padding: 4px;
     height: 14px;
 }
 

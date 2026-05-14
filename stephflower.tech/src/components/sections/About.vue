@@ -24,8 +24,8 @@
                         &nbsp; &nbsp; 20.05.2000 <br>
                         <br>
                         Registered to: <br>
-                        &nbsp; &nbsp; Pilksoft Interactive <br>
-                        &nbsp; &nbsp; Frontend Developer <br>
+                        &nbsp; &nbsp; Antare <br>
+                        &nbsp; &nbsp; Senior UI Developer <br>
                         <br>
                         Computer: <br>
                         &nbsp; &nbsp; GenuineIntel <br>
@@ -56,7 +56,7 @@
     }
 
     .img img {
-        width: 10vw;
+        width: 20vw;
     }
 
     .text {

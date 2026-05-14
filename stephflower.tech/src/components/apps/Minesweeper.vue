@@ -29,7 +29,7 @@ import Chance from "chance";
 
 const width: number = 8;
 const height: number = 8;
-const noOfMines: number = 10;
+const noOfMines: number = 6;
 
 type GameState = 'playing' | 'won' | 'lost';
 
@@ -120,19 +120,23 @@ const adj: Position[] = [{x: 1, y: 0},
                          {x: -1, y: 1}];
 
 function select(cell: Cell) {
-    if (flaggedMines.value === noOfMines) { 
-        state.value = 'won';
+    // don't do anything if the game is over, the cell is flagged, or already revealed
+    if (state.value !== 'playing' || cell.flagged || cell.clicked) return;
+
+    cell.clicked = true;
+
+    if (cell.mine) {
+        state.value = 'lost';
+        return;
     }
-    if (!cell.flagged && state.value === 'playing') {
-        cell.clicked = true;
-        if (cell.mine) {
-            state.value = 'lost';
-        }
-        if (cell.number === 0) {
-            for (const pos of adj) {
-                let newPos = {x: cell.position.x + pos.x, y: cell.position.y + pos.y};
-                if (validPosition(newPos)) {
-                    select(grid.value[newPos.x][newPos.y]);
+
+    if (cell.number === 0) {
+        for (const pos of adj) {
+            const newPos = { x: cell.position.x + pos.x, y: cell.position.y + pos.y };
+            if (validPosition(newPos)) {
+                const neighbour = grid.value[newPos.x][newPos.y];
+                if (!neighbour.clicked && !neighbour.flagged) {
+                    select(neighbour);
                 }
             }
         }

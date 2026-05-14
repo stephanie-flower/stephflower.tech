@@ -11,6 +11,7 @@ import type { Ref } from 'vue';
     taskBarWindows: WindowType[],
     showWindows: Record<string, Ref<boolean>>,
     showMinesweeper: boolean,
+	preventEvents?: boolean,
   }>();
 
   const emit = defineEmits(['minesweeper', 'toggle', 'toggleMinesweeper']);
@@ -35,9 +36,9 @@ import type { Ref } from 'vue';
 
 <template>
     <StartMenu v-show="showStartMenu" @minesweeper="openMinesweeper" />
-    <div class="taskbar">
+    <div class="taskbar" :class="{ disabled: props.preventEvents }">
 
-        <button @click="toggleStartMenu">
+        <button :disabled="props.preventEvents" @click="toggleStartMenu">
             <img src="/start.png" />
             <b> Start </b> 
         </button>
@@ -45,8 +46,10 @@ import type { Ref } from 'vue';
         <Sep />
         
         <div class="windows">
-            <TaskBarWindow v-for="item in props.taskBarWindows"
+            <TaskBarWindow 
+				v-for="item in props.taskBarWindows"
                 v-show="props.showWindows[item.id].value"
+				:key="item.id"
                 :img="item.image"
                 :title="item.title"
                 @click="$emit('toggle', item.id)"/>
@@ -67,24 +70,30 @@ import type { Ref } from 'vue';
 <style>
     .taskbar {
         background-color: var(--window-grey);
-        position: absolute;
+        position: fixed;
         bottom: 0;
         left: 0;
-        width: 100vw;
-        height: 1.9vw;
+        right: 0;
+        width: 100%;
+        height: 32px;
         display: flex;
         flex-direction: row;
         align-items: center;
         box-shadow: inset -2px -2px #0a0a0a,inset 2px 2px #dfdfdf,inset -2px -2px grey,inset 2px 2px #fff;
+        z-index: 2000;
     }
 
     .taskbar button img {
-        height: 2vh;
+        height: 20px;
         margin-right: 5px;
     }
 
+    .taskbar.disabled {
+        pointer-events: none;
+    }
+
     .taskbar button {
-        height: 1.7vw;
+        height: 28px;
         display: flex;
         flex-direction: row;
         justify-content: center;
@@ -106,13 +115,13 @@ import type { Ref } from 'vue';
         flex-direction: row;
         align-items: center;
         justify-items: center;
-        padding: 0.3vw;
+        padding: 4px;
         box-shadow: inset -2px -2px #dfdfdf,inset 2px 2px #808080,inset -2px -2px grey,inset 2px 2px #fff;
     }
 
     .start img {
-        width: 1.2vw;
-        height: 1.2vw;
+        width: 20px;
+        height: 20px;
         padding: 5px;
     }
 

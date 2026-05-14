@@ -32,7 +32,7 @@
         align-items: stretch;
         left: 0;
         bottom: 1.7vw;
-        width: 15vw;
+        width: 230px;
         height: 50vh;
     }
 

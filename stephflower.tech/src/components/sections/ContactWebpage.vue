@@ -1,5 +1,9 @@
 <script setup lang="ts">
+import type { Page } from './Contact.vue';
 
+const emit = defineEmits<{
+	'select': [page: Page],
+}>();
 
 </script>
 
@@ -23,10 +27,15 @@
                     <a href="https://github.com/stephanie-flower" target="_">github</a>
                 </td>
             </tr>
+			<tr>
+                <td>
+                    <div @click="$emit('select', 'pilk')">pilk</div>
+                </td>
+            </tr>
             <tr>
                 <td>
-                    <img src="https://pilk.uk/images/netscape.gif" />
-                    <img src="https://pilk.uk/images/iexplore.gif" />
+                    <img src="https://cutekawaiiresources.wordpress.com/wp-content/uploads/2013/04/pom-pom-purin-1.gif" />
+                    <img src="https://cutegif.neocities.org/pokemon/pika14.gif" />
                     <img src="https://web.archive.org/web/20090902193540/http://geocities.com/monique_homehk/Cartoon/anipurin.gif" />
                 </td>
             </tr>

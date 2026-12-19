@@ -13,7 +13,8 @@
 
     </div>
 
-    <Window v-for="app in applications"
+    <component v-for="app in applications"
+      :is="app.resizable ? ResizableWindow : Window"
       class="app"
       :class="{ focused: focusedWindow === app.id }"
       :key="app.id"
@@ -22,9 +23,11 @@
       v-show="windows[app.id].value"
       :title="app.title"
       :minw="app.minw"
+      :minh="app.minh"
+      :inith="app.inith"
       @on-focus="focusedWindow = app.id">
       <component :is="app.cont" />
-    </Window>
+    </component>
 
     <Window
      v-if="startMenuApps.minesweeper.value"
@@ -55,24 +58,29 @@
 
 <script setup lang="ts">
 import Window from './components/Window.vue';
+import ResizableWindow from './components/ResizableWindow.vue';
 import TaskBar from './components/TaskBar.vue';
 import DesktopIcon from './components/DesktopIcon.vue';
 import About from './components/sections/About.vue';
 import Contact from './components/sections/Contact.vue';
 import Projects from './components/sections/Projects.vue';
 import Skills from './components/sections/Skills.vue';
-import { ref, type Ref, computed } from 'vue';
+import { ref, type Component, type Ref, computed } from 'vue';
 import { useWindowSize } from '@vueuse/core';
 import BonziBuddy from './components/sections/BonziBuddy.vue';
 import MobileVer from './components/MobileVer.vue';
 import Minesweeper from './components/apps/Minesweeper.vue';
+import Friends from './components/apps/friends/Friends.vue';
 
   export type WindowType = {
     id:    string;
     image: string;
     title: string;
     minw:  number;
-    cont:  typeof About;
+    minh?: number;
+    inith?: number;
+    cont:  Component;
+    resizable?: boolean;
   }
 
   const focusedWindow: Ref<string | null> = ref(null);
@@ -121,6 +129,16 @@ import Minesweeper from './components/apps/Minesweeper.vue';
       title : "Skills",
       minw :  308,
       cont :  Skills,
+    },
+    {
+      id:     "friends",
+      image : "/desktopIcons/friends.png",
+      title : "Friends",
+      minw :  220,
+      minh :  340,
+      inith : 560,
+      cont :  Friends,
+      resizable : true,
     }
   ];
 

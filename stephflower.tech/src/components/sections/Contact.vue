@@ -5,11 +5,13 @@
   import ContactWebpage from './ContactWebpage.vue';
   import { ref, computed } from 'vue';
 
-  export type Page = 'home' | 'pilk';
+  export type Page = 'home' | 'pilk' | 'github' | 'linkedin';
 
   const urls: Record<Page, string> = {
-	'home': 'https://www.stephflower.tech/contactme.html',
-	'pilk': 'https://pilk.uk/'
+	'home': 'http://www.stephanie-flower.github.io/contactme.html',
+	'pilk': 'https://pilk.uk/',
+	'github': 'https://github.com/stephanie-flower',
+	'linkedin': 'https://www.linkedin.com/in/stephanie-flower/'
   }
 
   const currentURL = computed((): string => {
@@ -22,7 +24,7 @@
 		display.value = page;
 	}
 
-	function goBack() {
+	function home() {
 		display.value = 'home';
 	}
 
@@ -35,11 +37,11 @@
             <div class="toolbar">
                 <div class="btns">
                     <Sep />
-                    <div @click="goBack"> <img src="/explorer/back.png" /> Back </div>
+                    <div @click="home"> <img src="/explorer/back.png" /> Back </div>
                     <div> <img src="/explorer/forward.png" /> Forward </div>
                     <div> <img src="/explorer/stop.png" /> Stop </div>
                     <div> <img src="/explorer/refresh.png" /> Refresh </div>
-                    <div> <img src="/explorer/home.png" /> Home </div>
+                    <div @click="home"> <img src="/explorer/home.png" /> Home </div>
                     <Sep />
                     <div> <img src="/explorer/search.png" /> Search </div>
                     <div> <img src="/explorer/favourites.png" /> Favourites </div>
@@ -60,14 +62,14 @@
             <div class="address-input">
                 <div class="address-start">
                     <img src="/explorer/iepage.png" />
-                    <div>{{ currentURL }}</div>
+                    <span>{{ currentURL }}</span>
                 </div>
                 <div class="address-btn">▼</div>
             </div>
         </div>
     </fieldset>
     <ContactWebpage v-if="display === 'home'" @select="selectPage" />
-	<iframe v-if="display === 'pilk'" src="https://pilk.uk/" class="frame"/>
+	<iframe v-else ref="embedded" :src="currentURL" class="frame"/>
     <div class="status-bar">
             <p class="status-bar-field"><img src="/explorer/iepage.png" /></p>
             <p class="status-bar-field"></p>
@@ -106,6 +108,7 @@
     width: 50px;
     align-items: center;
     border: 1px solid rgba(0, 0, 0, 0);
+	cursor: pointer;
 }
 
 .btns div:hover {
@@ -162,7 +165,9 @@ fieldset {
     display: flex;
     flex-direction: row;
     align-items: center;
-    width: 234px;
+    width: 300px;
+	overflow: hidden;
+	text-wrap: nowrap;
 }
 
 .address-input img {

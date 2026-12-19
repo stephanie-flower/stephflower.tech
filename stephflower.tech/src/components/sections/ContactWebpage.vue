@@ -19,17 +19,17 @@ const emit = defineEmits<{
             </tr>
             <tr>
                 <td>
-                    <a href="https://www.linkedin.com/in/stephanie-flower/" target="_">linkedin</a>
+                    <a class="link" href="https://www.linkedin.com/in/stephanie-flower/" target="_blank" rel="noopener noreferrer">linkedin</a>
                 </td>
             </tr>
             <tr>
                 <td>
-                    <a href="https://github.com/stephanie-flower" target="_">github</a>
+                    <a class="link" href="https://github.com/stephanie-flower" target="_blank" rel="noopener noreferrer">github</a>
                 </td>
             </tr>
 			<tr>
                 <td>
-                    <div @click="$emit('select', 'pilk')">pilk</div>
+                    <a class="link" @click="$emit('select', 'pilk')">pilk</a>
                 </td>
             </tr>
             <tr>
@@ -74,6 +74,10 @@ table {
     text-align: center;
     height: 85%;
     text-decoration: underline;
+}
+
+.link {
+	cursor: pointer;
 }
 
 </style>

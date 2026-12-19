@@ -1,8 +1,14 @@
 <template>
 
     <div>
-        <div v-if="state === 'lost'"> You lose! </div>
-        <div v-if="state === 'won'"> You win! </div>
+        <div v-if="state === 'lost'">
+            You lose!
+            <button class="ms-btn" @click="resetGame">Retry</button>
+        </div>
+        <div v-if="state === 'won'">
+            You win!
+            <button class="ms-btn" @click="resetGame">Play again</button>
+        </div>
         <div v-for="row of grid" :key="row.toString()" >
             <div class="row">
                 <div v-for="cell of row" :key="cell.position.toString()">
@@ -46,12 +52,18 @@ type Cell = {
     clicked: boolean;
 }
 
-function generateMines(max: number): Position[] {
+function generateMines(max: number, exclude?: Position): Position[] {
     let genMines: Position[] = [];
     let chance = Chance();
 
     let locations = Array.from({ length: width * height }, (value, index) => index);
-    let mineLocations = chance.pickset(locations, max)
+    if (exclude) {
+        const excludeIndex = pointToIndex(exclude);
+        locations = locations.filter((i) => i !== excludeIndex);
+    }
+
+    const pickCount = Math.min(max, locations.length);
+    let mineLocations = chance.pickset(locations, pickCount);
 
     for (const num of mineLocations) {
         genMines.push(indexToPoint(num));
@@ -62,9 +74,13 @@ function generateMines(max: number): Position[] {
 
 function indexToPoint(i: number): Position {
     return {
-        x: i % width,
-        y: Math.floor(i / height),
+        x: Math.floor(i / width),
+        y: i % width,
     }
+}
+
+function pointToIndex(p: Position): number {
+    return p.x * width + p.y;
 }
 
 function generateGrid(): Cell[][] {
@@ -101,12 +117,10 @@ function generateNumbers() {
 }
 
 function validPosition(pos: Position): boolean {
-    return pos.x >= 0 && pos.x < width && pos.y >=0 && pos.y < height
+    return pos.x >= 0 && pos.x < height && pos.y >=0 && pos.y < width
 }
-
-const mines: Position[] = generateMines(noOfMines);
+let mines: Position[] = [];
 const grid: Ref<Cell[][]> = ref(generateGrid());
-generateNumbers();
 const state: Ref<GameState> = ref("playing");
 const flaggedMines: Ref<number> = ref(0);
 
@@ -122,6 +136,17 @@ const adj: Position[] = [{x: 1, y: 0},
 function select(cell: Cell) {
     // don't do anything if the game is over, the cell is flagged, or already revealed
     if (state.value !== 'playing' || cell.flagged || cell.clicked) return;
+
+    if (mines.length === 0) {
+        mines = generateMines(noOfMines, cell.position);
+        for (let i = 0; i < height; i++) {
+            for (let j = 0; j < width; j++) {
+                grid.value[i][j].mine = mines.some((m) => m.x === i && m.y === j);
+                grid.value[i][j].number = 0;
+            }
+        }
+        generateNumbers();
+    }
 
     cell.clicked = true;
 
@@ -155,6 +180,21 @@ function flag(cell: Cell) {
     if (flaggedMines.value === noOfMines) { 
         state.value = 'won';
     }
+}
+
+function resetGame() {
+    mines = [];
+    grid.value = generateGrid();
+    // ensure numbers are zeroed
+    for (let i = 0; i < height; i++) {
+        for (let j = 0; j < width; j++) {
+            grid.value[i][j].number = 0;
+            grid.value[i][j].flagged = false;
+            grid.value[i][j].clicked = false;
+        }
+    }
+    flaggedMines.value = 0;
+    state.value = 'playing';
 }
 
 </script>

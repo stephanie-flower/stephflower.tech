@@ -20,13 +20,16 @@
 			<div class="intro">
            		<div class="intro-item"><img src="/pc.png" class="me" /></div>
 				<div class="intro-text">
-					Steph Flower - Senior UI Engineer at <a href="https://antare.com/">Antare</a>
+					Steph Flower
+				</div>
+				<div class="intro-text">
+					 Senior UI Engineer at <a href="https://antare.com/">Antare</a> - BSc Computer Science and Mathematics
 				</div>
 				<div class="intro-text">
 					I ❤︎⁠ programming
 				</div>
 				<div class="intro-text">
-					<a>LinkedIn</a> - <a>GitHub</a>
+					<a href="https://www.linkedin.com/in/stephanie-flower/">LinkedIn</a> - <a href="https://github.com/stephanie-flower">GitHub</a>
 				</div>
 				<div class="intro-subtitle">
 					this website is a lot cooler on desktop, I promise

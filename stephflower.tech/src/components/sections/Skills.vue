@@ -12,7 +12,6 @@
         <li> Backend development Java, Rust and Python </li>
 		<li> Game development in Unity and Monogame with C# </li>
 		<li> Handheld game console modding + ROM hacking </li>
-		<li> Data processing in Fortran, which started as a joke but I actually enjoy </li>
 		<li> Telling robots to do code for me </li>
     </div>
 

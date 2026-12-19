@@ -5,7 +5,6 @@
     import Swordle from './Projects/Swordle.vue';
     import Website from './Projects/Website.vue';
     import Burble from './Projects/Burble.vue';
-    import Pilk from './Projects/Pilk.vue';
     import { ref } from 'vue';
     import Toolbar from '../Toolbar.vue';
 
@@ -27,12 +26,6 @@
             name : 'burble',
             open : () => { changeContent('burble'); },
             component : Burble,
-        },
-        {
-            title : "Pilk.uk",
-            name : 'pilk',
-            open : () => { changeContent('pilk'); } ,
-            component: Pilk,
         },
     ];
 
@@ -81,7 +74,7 @@
                     <span> Select an item to view its description. </span>
                 </div>
                 <div class="folders">
-                    <DesktopIcon v-for="item in projects"
+                    <DesktopIcon v-for="item in projects" :key="item.name"
                         image="/desktopIcons/projects.png"
                         :title="item.title"
                         class="file-item"
@@ -90,7 +83,7 @@
             </div>
             </div>
         </div>
-        <div v-for="project in projects"> 
+        <div v-for="project in projects" :key="project.name"> 
             <div v-if="currentContent === project.name"> 
                 <component :is="project.component" />
             </div>

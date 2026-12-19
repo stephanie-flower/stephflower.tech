@@ -62,6 +62,7 @@ import Contact from './components/sections/Contact.vue';
 import Projects from './components/sections/Projects.vue';
 import Skills from './components/sections/Skills.vue';
 import { ref, type Ref, computed } from 'vue';
+import { useWindowSize } from '@vueuse/core';
 import BonziBuddy from './components/sections/BonziBuddy.vue';
 import MobileVer from './components/MobileVer.vue';
 import Minesweeper from './components/apps/Minesweeper.vue';
@@ -142,12 +143,9 @@ import Minesweeper from './components/apps/Minesweeper.vue';
 
   const bonziBuddy: boolean = false;
 
-  const screenSize = computed(() => {
-    return { width: screen.width, height: screen.height };
-  });
-  const isMobile = computed(() => {
-    return screenSize.value.width < 1080;
-  });
+  const { width } = useWindowSize();
+
+  const isMobile = computed(() => width.value < 600);
 </script>
 
 <style scoped>

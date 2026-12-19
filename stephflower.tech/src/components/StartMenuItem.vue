@@ -23,6 +23,7 @@ const emit = defineEmits(['open']);
         align-items: center;
         margin: 2px;
         width: 98%;
+		cursor: pointer;
     }
 
     .item img {

@@ -1,5 +1,9 @@
 <script setup lang="ts">
+import type { Page } from './Contact.vue';
 
+const emit = defineEmits<{
+	'select': [page: Page],
+}>();
 
 </script>
 
@@ -15,18 +19,23 @@
             </tr>
             <tr>
                 <td>
-                    <a href="https://www.linkedin.com/in/stephanie-flower/" target="_">linkedin</a>
+                    <a class="link" href="https://www.linkedin.com/in/stephanie-flower/" target="_blank" rel="noopener noreferrer">linkedin</a>
                 </td>
             </tr>
             <tr>
                 <td>
-                    <a href="https://github.com/stephanie-flower" target="_">github</a>
+                    <a class="link" href="https://github.com/stephanie-flower" target="_blank" rel="noopener noreferrer">github</a>
+                </td>
+            </tr>
+			<tr>
+                <td>
+                    <a class="link" @click="$emit('select', 'pilk')">pilk</a>
                 </td>
             </tr>
             <tr>
                 <td>
-                    <img src="https://pilk.uk/images/netscape.gif" />
-                    <img src="https://pilk.uk/images/iexplore.gif" />
+                    <img src="https://cutekawaiiresources.wordpress.com/wp-content/uploads/2013/04/pom-pom-purin-1.gif" />
+                    <img src="https://cutegif.neocities.org/pokemon/pika14.gif" />
                     <img src="https://web.archive.org/web/20090902193540/http://geocities.com/monique_homehk/Cartoon/anipurin.gif" />
                 </td>
             </tr>
@@ -65,6 +74,10 @@ table {
     text-align: center;
     height: 85%;
     text-decoration: underline;
+}
+
+.link {
+	cursor: pointer;
 }
 
 </style>

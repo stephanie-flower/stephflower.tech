@@ -8,7 +8,11 @@
     <div class="content">
         Section under construction! But here are some of my skills, anyways:
         <li> Frontend development, in TypeScript with Vue.js and React </li>
-        <li> Software development with C#, Rust and Python. Even a bit of Fortran! </li>
+		<li> Native Android development, in Kotlin (Jetpack Compose) </li>
+        <li> Backend development Java, Rust and Python </li>
+		<li> Game development in Unity and Monogame with C# </li>
+		<li> Handheld game console modding + ROM hacking </li>
+		<li> Telling robots to do code for me </li>
     </div>
 
 </template>

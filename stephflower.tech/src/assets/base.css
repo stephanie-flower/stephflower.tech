@@ -10,6 +10,15 @@
   --default-green: #008080;
 }
 
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  overflow-x: hidden;
+}
+
 body {
   height: 100vh;
   margin: 0px;

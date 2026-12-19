@@ -3,6 +3,30 @@
   import Toolbar from '../Toolbar.vue';
   import Sep from '../Sep.vue';
   import ContactWebpage from './ContactWebpage.vue';
+  import { ref, computed } from 'vue';
+
+  export type Page = 'home' | 'pilk' | 'github' | 'linkedin';
+
+  const urls: Record<Page, string> = {
+	'home': 'http://www.stephanie-flower.github.io/contactme.html',
+	'pilk': 'https://pilk.uk/',
+	'github': 'https://github.com/stephanie-flower',
+	'linkedin': 'https://www.linkedin.com/in/stephanie-flower/'
+  }
+
+  const currentURL = computed((): string => {
+	return urls[display.value];
+});
+
+  const display = ref<Page>('home');
+
+	function selectPage(page: Page) {
+		display.value = page;
+	}
+
+	function home() {
+		display.value = 'home';
+	}
 
 </script>
 
@@ -13,11 +37,11 @@
             <div class="toolbar">
                 <div class="btns">
                     <Sep />
-                    <div> <img src="/explorer/back.png" /> Back </div>
+                    <div @click="home"> <img src="/explorer/back.png" /> Back </div>
                     <div> <img src="/explorer/forward.png" /> Forward </div>
                     <div> <img src="/explorer/stop.png" /> Stop </div>
                     <div> <img src="/explorer/refresh.png" /> Refresh </div>
-                    <div> <img src="/explorer/home.png" /> Home </div>
+                    <div @click="home"> <img src="/explorer/home.png" /> Home </div>
                     <Sep />
                     <div> <img src="/explorer/search.png" /> Search </div>
                     <div> <img src="/explorer/favourites.png" /> Favourites </div>
@@ -38,13 +62,14 @@
             <div class="address-input">
                 <div class="address-start">
                     <img src="/explorer/iepage.png" />
-                    <div>https://www.stephflower.tech/contactme.html</div>
+                    <span>{{ currentURL }}</span>
                 </div>
                 <div class="address-btn">▼</div>
             </div>
         </div>
     </fieldset>
-    <ContactWebpage />
+    <ContactWebpage v-if="display === 'home'" @select="selectPage" />
+	<iframe v-else ref="embedded" :src="currentURL" class="frame"/>
     <div class="status-bar">
             <p class="status-bar-field"><img src="/explorer/iepage.png" /></p>
             <p class="status-bar-field"></p>
@@ -54,6 +79,11 @@
 </template>
 
 <style scoped>
+
+.frame {
+	width: 100%;
+	height: 70vh;
+}
 
 .status-bar-field {
     display: flex;
@@ -78,6 +108,7 @@
     width: 50px;
     align-items: center;
     border: 1px solid rgba(0, 0, 0, 0);
+	cursor: pointer;
 }
 
 .btns div:hover {
@@ -133,13 +164,14 @@ fieldset {
 .address-input .address-start {
     display: flex;
     flex-direction: row;
-    justify-content: space-between;
     align-items: center;
-    width: 234px;
+    width: 300px;
+	overflow: hidden;
+	text-wrap: nowrap;
 }
 
 .address-input img {
-    padding-left: 2px;
+    padding: 4px;
     height: 14px;
 }
 

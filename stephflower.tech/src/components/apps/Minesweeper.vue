@@ -30,7 +30,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, type Ref } from "vue";
+import { computed, ref, type Ref } from "vue";
 import Chance from "chance";
 
 const width: number = 8;
@@ -122,7 +122,7 @@ function validPosition(pos: Position): boolean {
 let mines: Position[] = [];
 const grid: Ref<Cell[][]> = ref(generateGrid());
 const state: Ref<GameState> = ref("playing");
-const flaggedMines: Ref<number> = ref(0);
+const flagsPlaced = computed(() => grid.value.flat().filter((cell) => cell.flagged).length);
 
 const adj: Position[] = [{x: 1, y: 0}, 
                          {x: 0, y: 1},
@@ -166,20 +166,20 @@ function select(cell: Cell) {
             }
         }
     }
+
+    // won once every safe cell is revealed
+    if (grid.value.flat().every((c) => c.mine || c.clicked)) {
+        state.value = 'won';
+    }
 }
 
 function flag(cell: Cell) {
-    if (!cell.clicked) {
-        cell.flagged = !cell.flagged;
-        if (cell.flagged && cell.mine) {
-            flaggedMines.value += 1;
-        } else if (!cell.flagged && cell.mine) {
-            flaggedMines.value -= 1;
-        }
-    }
-    if (flaggedMines.value === noOfMines) { 
-        state.value = 'won';
-    }
+    if (state.value !== 'playing' || cell.clicked) return;
+
+    // only as many flags as there are mines
+    if (!cell.flagged && flagsPlaced.value >= noOfMines) return;
+
+    cell.flagged = !cell.flagged;
 }
 
 function resetGame() {
@@ -193,7 +193,6 @@ function resetGame() {
             grid.value[i][j].clicked = false;
         }
     }
-    flaggedMines.value = 0;
     state.value = 'playing';
 }
 

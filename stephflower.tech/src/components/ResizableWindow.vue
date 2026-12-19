@@ -1,7 +1,7 @@
 <template>
 
 	<div class="window">
-        <div class="title-bar no-user-select" :draggable="draggable" @drag="dragging">
+        <div class="title-bar no-user-select" :draggable="draggable">
             <div class="title-bar-text"> {{ props.title }} </div>
             <div class="title-bar-controls">
                 <button aria-label="Minimize" @click="$emit('hide')"></button>
@@ -10,7 +10,6 @@
             </div>
         </div>
         <div class="window-body">
-			window content, remove me
                 <slot/>
         </div>
     </div>
@@ -31,11 +30,6 @@ const emit = defineEmits<{
 	'hide':    [],
 	'close':   [],
 }>();
-
-function dragging(event: DragEvent) {
-	console.log(event);
-}
-
 
 </script>
 

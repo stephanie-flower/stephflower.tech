@@ -11,7 +11,7 @@ import type { Ref } from 'vue';
     taskBarWindows: WindowType[],
     showWindows: Record<string, Ref<boolean>>,
     showMinesweeper: boolean,
-	preventEvents?: boolean,
+	disabled?: boolean,
   }>();
 
   const emit = defineEmits(['minesweeper', 'toggle', 'toggleMinesweeper']);
@@ -36,9 +36,9 @@ import type { Ref } from 'vue';
 
 <template>
     <StartMenu v-show="showStartMenu" @minesweeper="openMinesweeper" />
-    <div class="taskbar" :class="{ disabled: props.preventEvents }">
+    <div class="taskbar" :class="{ disabled: props.disabled }">
 
-        <button :disabled="props.preventEvents" @click="toggleStartMenu">
+        <button :disabled="props.disabled" @click="toggleStartMenu">
             <img src="/start.png" />
             <b> Start </b> 
         </button>

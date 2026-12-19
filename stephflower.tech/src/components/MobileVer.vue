@@ -1,9 +1,9 @@
 
 <template>
 
-	<TaskBar 
+	<TaskBar
 	  class="bottom-sticky"
-	  prevent-events
+	  disabled
       :taskBarWindows="[]"
       :showWindows="{}"
       :showMinesweeper="false"
@@ -12,7 +12,7 @@
       @toggleMinesweeper="() => {}" />
 
     <div class="windows-stack">
-        <Window 
+        <Window
 			class="window-1"
 			:title="'About Me'"
 			:minw="width - 20"
@@ -23,7 +23,7 @@
 					Steph Flower
 				</div>
 				<div class="intro-text">
-					 Senior UI Engineer at <a href="https://antare.com/">Antare</a> - BSc Computer Science and Mathematics
+					 Software Engineer at <a href="https://antare.ai/">Antare</a> - BSc Computer Science and Mathematics
 				</div>
 				<div class="intro-text">
 					I ❤︎⁠ programming

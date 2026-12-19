@@ -25,7 +25,7 @@
                         <br>
                         Registered to: <br>
                         &nbsp; &nbsp; Antare <br>
-                        &nbsp; &nbsp; Senior UI Developer <br>
+                        &nbsp; &nbsp; Software Engineer <br>
                         <br>
                         Computer: <br>
                         &nbsp; &nbsp; GenuineIntel <br>

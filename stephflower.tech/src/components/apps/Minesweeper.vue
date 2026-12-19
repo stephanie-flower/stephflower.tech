@@ -35,7 +35,7 @@ import Chance from "chance";
 
 const width: number = 8;
 const height: number = 8;
-const noOfMines: number = 6;
+const noOfMines: number = 10;
 
 type GameState = 'playing' | 'won' | 'lost';
 

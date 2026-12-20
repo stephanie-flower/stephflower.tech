@@ -40,6 +40,15 @@ const { copy, copied } = useClipboard({ source: embedCode, copiedDuring: 2000, l
             </tr>
             <tr>
                 <td>
+                    <a href="https://amnexya.com" target="_blank" rel="noopener noreferrer">
+                        <img
+                            src="https://amnexya.com/static/img/88x31.gif"
+                            alt="An 88x31 button, the word amnexya is written in the top right. To the top left there are red, yellow, and green boxes. Below, there are scrolling colourful lines." />
+                    </a>
+                </td>
+            </tr>
+            <tr>
+                <td>
                     <img class="site-button" src="/button.png" alt="Stephiroth" />
                     <a class="link" href="#" @click.prevent="copy()">{{ copied ? 'copied!' : 'add to my site' }}</a>
                 </td>

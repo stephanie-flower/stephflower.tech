@@ -24,7 +24,6 @@ const colours: Record<Status, [string, string]> = {
     watermark: ['#e9eef8', '#c3d0ea'],
 };
 
-// gradients are looked up by id, so each icon needs its own
 const id = `buddy-${Math.random().toString(36).slice(2)}`;
 
 </script>

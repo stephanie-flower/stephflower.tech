@@ -91,7 +91,6 @@ function toggle(title: string) {
         : [...closedGroups.value, title];
 }
 
-// just for show, like the buttons in the Contact browser
 const actions = [
     { icon: '+', text: 'Add a Contact' },
     { icon: '✉', text: 'Send an Instant Message' },
@@ -206,7 +205,6 @@ const actions = [
     height: 16px;
 }
 
-/* undo the 98.css button look */
 .group, .group:active, .group:focus {
     display: block;
     min-width: 0;

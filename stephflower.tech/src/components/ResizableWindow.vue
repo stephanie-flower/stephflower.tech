@@ -44,11 +44,9 @@ defineEmits<{
 	'close':   [],
 }>();
 
-// which sides each handle moves: n(orth), e(ast), s(outh), w(est)
 const edges = ['n', 'e', 's', 'w', 'ne', 'se', 'sw', 'nw'] as const;
 type Edge = typeof edges[number];
 
-// how much of the title bar must stay on screen, so the window can't get lost
 const keepVisible = 60;
 
 const startY = 20;
@@ -58,7 +56,6 @@ const rect = reactive({
 	x: 110,
 	y: startY,
 	w: Math.max(props.initw, props.minw),
-	// don't open behind the taskbar on short screens
 	h: Math.max(props.minh, Math.min(props.inith, window.innerHeight - taskbarHeight - startY)),
 });
 
@@ -73,9 +70,10 @@ function clamp(value: number, min: number, max: number): number {
 	return Math.max(min, Math.min(max, value));
 }
 
-// calls onMove with the distance from the starting point until the pointer is released
 function trackPointer(event: PointerEvent, onMove: (dx: number, dy: number) => void) {
-	if (event.button !== 0) return;
+	if (event.button !== 0) {
+		return;
+	}
 	event.preventDefault();
 
 	const target = event.currentTarget as HTMLElement;
@@ -91,7 +89,9 @@ function trackPointer(event: PointerEvent, onMove: (dx: number, dy: number) => v
 }
 
 function startDrag(event: PointerEvent) {
-	if ((event.target as HTMLElement).closest('button')) return;
+	if ((event.target as HTMLElement).closest('button')) {
+		return;
+	}
 
 	const start = { ...rect };
 	trackPointer(event, (dx, dy) => {
@@ -103,9 +103,12 @@ function startDrag(event: PointerEvent) {
 function startResize(event: PointerEvent, edge: Edge) {
 	const start = { ...rect };
 	trackPointer(event, (dx, dy) => {
-		if (edge.includes('e')) rect.w = Math.max(props.minw, start.w + dx);
-		if (edge.includes('s')) rect.h = Math.max(props.minh, start.h + dy);
-		// the top and left edges move the window too, so the opposite edge stays put
+		if (edge.includes('e')) {
+			rect.w = Math.max(props.minw, start.w + dx);
+		}
+		if (edge.includes('s')) {
+			rect.h = Math.max(props.minh, start.h + dy);
+		}
 		if (edge.includes('w')) {
 			rect.w = Math.max(props.minw, start.w - dx);
 			rect.x = start.x + start.w - rect.w;
@@ -171,7 +174,6 @@ function startResize(event: PointerEvent, edge: Edge) {
 .resize-ne, .resize-sw { cursor: nesw-resize; }
 .resize-se, .resize-nw { cursor: nwse-resize; }
 
-/* the top right corner sits next to the close button */
 .resize-ne { width: 5px; height: 5px; }
 
 </style>

@@ -1,9 +1,15 @@
 <script setup lang="ts">
+import { useClipboard } from '@vueuse/core';
 import type { Page } from './Contact.vue';
 
 const emit = defineEmits<{
 	'select': [page: Page],
 }>();
+
+const siteUrl = 'https://stephanie-flower.github.io';
+const embedCode = `<a href="${siteUrl}/"><img src="${siteUrl}/button.png" alt="Stephiroth" width="88" height="31"></a>`;
+
+const { copy, copied } = useClipboard({ source: embedCode, copiedDuring: 2000, legacy: true });
 
 </script>
 
@@ -34,9 +40,8 @@ const emit = defineEmits<{
             </tr>
             <tr>
                 <td>
-                    <img src="https://cutekawaiiresources.wordpress.com/wp-content/uploads/2013/04/pom-pom-purin-1.gif" />
-                    <img src="https://cutegif.neocities.org/pokemon/pika14.gif" />
-                    <img src="https://web.archive.org/web/20090902193540/http://geocities.com/monique_homehk/Cartoon/anipurin.gif" />
+                    <img class="site-button" src="/button.png" alt="Stephiroth" />
+                    <a class="link" href="#" @click.prevent="copy()">{{ copied ? 'copied!' : 'add to my site' }}</a>
                 </td>
             </tr>
         </table>
@@ -78,6 +83,12 @@ table {
 
 .link {
 	cursor: pointer;
+}
+
+.site-button {
+	display: block;
+	margin: 0 auto 4px;
+	image-rendering: pixelated;
 }
 
 </style>

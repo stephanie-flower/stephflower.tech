@@ -45,6 +45,9 @@ const { copy, copied } = useClipboard({ source: embedCode, copiedDuring: 2000, l
                             src="https://amnexya.com/static/img/88x31.gif"
                             alt="An 88x31 button, the word amnexya is written in the top right. To the top left there are red, yellow, and green boxes. Below, there are scrolling colourful lines." />
                     </a>
+                    <a class="friend-button" href="https://sheep.nekoweb.org/" target="_blank" rel="noopener noreferrer">
+                        <img src="https://sheep.nekoweb.org/assets/mybutton.gif" alt="Sheep" />
+                    </a>
                 </td>
             </tr>
             <tr>
@@ -92,6 +95,10 @@ table {
 
 .link {
 	cursor: pointer;
+}
+
+.friend-button {
+	margin-left: 8px;
 }
 
 .site-button {

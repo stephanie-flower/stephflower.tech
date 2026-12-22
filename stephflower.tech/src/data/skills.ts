@@ -1,15 +1,13 @@
-export type DeviceIconName = 'display' | 'phone' | 'chip' | 'gamepad' | 'unknown' | 'robot';
-
 export type Skill = {
     name:     string;
-    icon?:    DeviceIconName;
+    icon?:    string;
     problem?: string;
 }
 
 export type SkillCategory = {
     name:   string;
     area:   string;
-    icon:   DeviceIconName;
+    icon:   string;
     skills: Skill[];
 }
 
@@ -17,7 +15,7 @@ export const skillCategories: SkillCategory[] = [
     {
         name: 'Display adapters',
         area: 'Frontend development',
-        icon: 'display',
+        icon: '/deviceManager/display.png',
         skills: [
             { name: 'TypeScript' },
             { name: 'Vue.js' },
@@ -27,7 +25,7 @@ export const skillCategories: SkillCategory[] = [
     {
         name: 'Portable devices',
         area: 'Native Android development',
-        icon: 'phone',
+        icon: '/deviceManager/phone.png',
         skills: [
             { name: 'Kotlin (Jetpack Compose)' },
         ],
@@ -35,7 +33,7 @@ export const skillCategories: SkillCategory[] = [
     {
         name: 'System devices',
         area: 'Backend development',
-        icon: 'chip',
+        icon: '/deviceManager/chip.png',
         skills: [
             { name: 'Java' },
             { name: 'Rust' },
@@ -45,7 +43,7 @@ export const skillCategories: SkillCategory[] = [
     {
         name: 'Sound, video and game controllers',
         area: 'Games and consoles',
-        icon: 'gamepad',
+        icon: '/deviceManager/gamepad.png',
         skills: [
             { name: 'C# (Unity and Monogame)' },
             { name: 'Handheld game console modding' },
@@ -55,11 +53,11 @@ export const skillCategories: SkillCategory[] = [
     {
         name: 'Other devices',
         area: 'Unknown',
-        icon: 'unknown',
+        icon: '/deviceManager/unknown.png',
         skills: [
             {
                 name: 'Telling robots to do code for me',
-                icon: 'robot',
+                icon: '/deviceManager/robot.png',
                 problem: 'This device is writing code by itself. (Code 10)',
             },
         ],

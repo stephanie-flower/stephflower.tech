@@ -9,7 +9,7 @@
                         <li v-for="category in skillCategories" :key="category.name">
                             <details open>
                                 <summary :title="category.area">
-                                    <span class="label"><DeviceIcon :name="category.icon" /> {{ category.name }}</span>
+                                    <span class="label"><img :src="category.icon" alt="" /> {{ category.name }}</span>
                                 </summary>
                                 <ul>
                                     <li v-for="skill in category.skills" :key="skill.name">
@@ -20,7 +20,7 @@
                                             @click.prevent="select(category, skill)"
                                             @dblclick="dialog = 'properties'"
                                             @keydown.enter.prevent="dialog = 'properties'">
-                                            <DeviceIcon :name="skill.icon ?? category.icon" :warning="!!skill.problem" />
+                                            <img :src="skill.icon ?? category.icon" alt="" />
                                             <span>{{ skill.name }}</span>
                                         </a>
                                     </li>
@@ -49,7 +49,7 @@
                 <div class="window-body">
                     <template v-if="dialog === 'properties'">
                         <div class="dialog-heading">
-                            <DeviceIcon class="dialog-icon" :name="selected.skill.icon ?? selected.category.icon" :warning="!!selected.skill.problem" />
+                            <img class="dialog-icon" :src="selected.skill.icon ?? selected.category.icon" alt="" />
                             <b>{{ selected.skill.name }}</b>
                         </div>
                         <dl>
@@ -77,7 +77,6 @@
 <script setup lang="ts">
 import '98.css';
 import { computed, nextTick, ref, shallowRef, watch } from 'vue';
-import DeviceIcon from './DeviceIcon.vue';
 import { skillCategories, type Skill, type SkillCategory } from '@/data/skills';
 
 type Dialog = 'properties' | 'remove';
@@ -205,6 +204,7 @@ watch(dialog, async (current) => {
 .dialog-icon {
     width: 32px;
     height: 32px;
+    image-rendering: pixelated;
 }
 
 dl {

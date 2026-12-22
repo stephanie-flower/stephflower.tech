@@ -16,7 +16,8 @@
     <component v-for="app in applications"
       :is="app.resizable ? ResizableWindow : Window"
       class="app"
-      :class="{ focused: focusedWindow === app.id }"
+      :style="{ zIndex: zIndexOf(app.id) }"
+      :data-window="app.id"
       :key="app.id"
       @close="applicationCloseFn(app.id)"
       @hide="applicationCloseFn(app.id, true)" 
@@ -26,15 +27,18 @@
       :minh="app.minh"
       :inith="app.inith"
       :initx="app.initx"
-      @on-focus="focusedWindow = app.id">
+      @on-focus="bringToFront(app.id)">
       <component :is="app.cont" />
     </component>
 
     <Window
      v-if="startMenuApps.minesweeper.value"
+     class="app"
+     :style="{ zIndex: zIndexOf('minesweeper') }"
+     data-window="minesweeper"
      :title="'Minesweeper'" 
-     @close="() => { startMenuApps['minesweeper'].value = false; taskbarStartMenuApps['minesweeper'].value = false }"
-     @open="() => { startMenuApps['minesweeper'].value = true;  taskbarStartMenuApps['minesweeper'].value = true }"
+     @close="closeMinesweeper"
+     @on-focus="bringToFront('minesweeper')"
      :minw="310">
       <Minesweeper />   
     </Window>
@@ -46,8 +50,8 @@
       :showWindows="taskbars"
       :showMinesweeper="taskbarStartMenuApps['minesweeper'].value"
       @toggle="toggleVisibleAppFn($event)"
-      @minesweeper="() => { startMenuApps['minesweeper'].value = true; taskbarStartMenuApps['minesweeper'].value = true }"
-      @toggleMinesweeper="() => { startMenuApps['minesweeper'].value = !startMenuApps['minesweeper'].value }" />
+      @minesweeper="openMinesweeper"
+      @toggleMinesweeper="toggleWindow('minesweeper', startMenuApps['minesweeper'])" />
 
   </div>
 
@@ -66,7 +70,7 @@ import About from './components/sections/About.vue';
 import Contact from './components/sections/Contact.vue';
 import Projects from './components/sections/Projects.vue';
 import { ref, type Component, type Ref, computed } from 'vue';
-import { useWindowSize } from '@vueuse/core';
+import { useEventListener, useWindowSize } from '@vueuse/core';
 import BonziBuddy from './components/sections/BonziBuddy.vue';
 import MobileVer from './components/MobileVer.vue';
 import Minesweeper from './components/apps/Minesweeper.vue';
@@ -85,22 +89,56 @@ import Friends from './components/apps/friends/Friends.vue';
     resizable?: boolean;
   }
 
-  const focusedWindow: Ref<string | null> = ref(null);
+  const windowOrder: Ref<string[]> = ref([]);
+
+  const removeFromOrder = (id: string) => {
+    windowOrder.value = windowOrder.value.filter((other) => other !== id);
+  };
+
+  const bringToFront = (id: string) => {
+    removeFromOrder(id);
+    windowOrder.value.push(id);
+  };
+
+  const zIndexOf = (id: string) => 1001 + windowOrder.value.indexOf(id);
+
+  const toggleWindow = (id: string, visible: Ref<boolean>) => {
+    const isOnTop = windowOrder.value[windowOrder.value.length - 1] === id;
+    if (visible.value && isOnTop) {
+      visible.value = false;
+      removeFromOrder(id);
+    } else {
+      visible.value = true;
+      bringToFront(id);
+    }
+  };
+
+  useEventListener(window, 'blur', () => {
+    const frame = document.activeElement;
+    if (frame instanceof HTMLIFrameElement) {
+      const id = frame.closest<HTMLElement>('[data-window]')?.dataset.window;
+      if (id) {
+        bringToFront(id);
+      }
+    }
+  });
 
   const applicationOpenFn = (id: string) => {
     windows[id].value = true;
     taskbars[id].value = true;
+    bringToFront(id);
   };
 
   const applicationCloseFn = (id: string, minimise?: boolean) => {
     windows[id].value = false;
+    removeFromOrder(id);
     if (!minimise) {
       taskbars[id].value = false;
     }
   };
 
   const toggleVisibleAppFn = (id: string) => {
-    windows[id].value = !windows[id].value;
+    toggleWindow(id, windows[id]);
   };
 
   const applications: WindowType[] = [
@@ -165,6 +203,18 @@ import Friends from './components/apps/friends/Friends.vue';
     'minesweeper' : ref(false),
   };
 
+  const openMinesweeper = () => {
+    startMenuApps['minesweeper'].value = true;
+    taskbarStartMenuApps['minesweeper'].value = true;
+    bringToFront('minesweeper');
+  };
+
+  const closeMinesweeper = () => {
+    startMenuApps['minesweeper'].value = false;
+    taskbarStartMenuApps['minesweeper'].value = false;
+    removeFromOrder('minesweeper');
+  };
+
   const bonziBuddy: boolean = false;
 
   const { width } = useWindowSize();
@@ -188,11 +238,6 @@ import Friends from './components/apps/friends/Friends.vue';
 
   .app {
     position: absolute;
-    z-index: 1000;
-  }
-
-  .focused {
-    z-index: 1001;
   }
 
 </style>

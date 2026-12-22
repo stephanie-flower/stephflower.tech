@@ -6,7 +6,7 @@
     :min-h="65"
     :handles="['br']"
     :draggable="draggable"
-    @click="emit('onFocus')"
+    @pointerdown="emit('onFocus')"
     >
         <div class="window">
             <div class="title-bar">

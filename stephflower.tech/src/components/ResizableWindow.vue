@@ -31,11 +31,13 @@ const props = withDefaults(defineProps<{
 	minh?:  number,
 	initw?: number,
 	inith?: number,
+	initx?: number,
 }>(), {
 	minw:  200,
 	minh:  150,
 	initw: 260,
 	inith: 460,
+	initx: 110,
 });
 
 defineEmits<{
@@ -53,7 +55,7 @@ const startY = 20;
 const taskbarHeight = 32;
 
 const rect = reactive({
-	x: 110,
+	x: props.initx,
 	y: startY,
 	w: Math.max(props.initw, props.minw),
 	h: Math.max(props.minh, Math.min(props.inith, window.innerHeight - taskbarHeight - startY)),

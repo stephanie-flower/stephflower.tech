@@ -10,7 +10,7 @@
 
         <div class="frame">
             <div class="me">
-                <BuddyIcon class="me-icon" status="online" />
+                <img class="me-icon" src="/friends/online.png" alt="" />
                 <div>
                     <div class="me-label">My Status:</div>
                     <div><b class="me-name">Steph</b> (Online)</div>
@@ -19,10 +19,7 @@
             <div class="stripe"></div>
 
             <div class="contacts">
-                <div class="watermark">
-                    <BuddyIcon status="watermark" />
-                    <BuddyIcon status="watermark" />
-                </div>
+                <img class="watermark" src="/friends/watermark.png" alt="" />
 
                 <div class="list">
                     <div class="mail"><img src="/explorer/mail.png" alt="" /> No new e-mail messages</div>
@@ -40,7 +37,7 @@
                                 :title="friend.url"
                                 target="_blank"
                                 rel="noopener noreferrer">
-                                <BuddyIcon class="friend-icon" :status="friend.online ? 'online' : 'offline'" />
+                                <img class="friend-icon" :src="friend.online ? '/friends/online.png' : '/friends/offline.png'" alt="" />
                                 <span>{{ friend.name }}<template v-if="friend.message"> ({{ friend.message }})</template></span>
                             </a>
                         </template>
@@ -58,12 +55,7 @@
 
         <div class="brand">
             <span class="brand-msn">msn</span>
-            <svg class="butterfly" viewBox="0 0 32 28" aria-hidden="true">
-                <ellipse cx="9" cy="9" rx="8" ry="5.5" fill="#2f6fd0" transform="rotate(35 9 9)" />
-                <ellipse cx="23" cy="9" rx="8" ry="5.5" fill="#e8562a" transform="rotate(-35 23 9)" />
-                <ellipse cx="11" cy="20" rx="6" ry="4.5" fill="#57a639" transform="rotate(-35 11 20)" />
-                <ellipse cx="21" cy="20" rx="6" ry="4.5" fill="#f5c211" transform="rotate(35 21 20)" />
-            </svg>
+            <img class="butterfly" src="/friends/butterfly.png" alt="" />
             <span class="brand-name">Messenger</span>
         </div>
         <div class="stripe"></div>
@@ -73,7 +65,6 @@
 
 <script setup lang="ts">
 import { computed, ref } from 'vue';
-import BuddyIcon from './BuddyIcon.vue';
 import { friends } from '@/data/friends';
 
 const closedGroups = ref<string[]>([]);
@@ -168,20 +159,8 @@ const actions = [
     position: absolute;
     right: 4px;
     bottom: 0;
-    display: flex;
-    align-items: flex-end;
+    width: 168px;
     pointer-events: none;
-}
-
-.watermark svg {
-    width: 84px;
-    height: 84px;
-}
-
-.watermark svg + svg {
-    width: 112px;
-    height: 112px;
-    margin-left: -28px;
 }
 
 .list {

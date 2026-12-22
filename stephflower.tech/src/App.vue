@@ -25,6 +25,7 @@
       :minw="app.minw"
       :minh="app.minh"
       :inith="app.inith"
+      :initx="app.initx"
       @on-focus="focusedWindow = app.id">
       <component :is="app.cont" />
     </component>
@@ -64,12 +65,12 @@ import DesktopIcon from './components/DesktopIcon.vue';
 import About from './components/sections/About.vue';
 import Contact from './components/sections/Contact.vue';
 import Projects from './components/sections/Projects.vue';
-import Skills from './components/sections/Skills.vue';
 import { ref, type Component, type Ref, computed } from 'vue';
 import { useWindowSize } from '@vueuse/core';
 import BonziBuddy from './components/sections/BonziBuddy.vue';
 import MobileVer from './components/MobileVer.vue';
 import Minesweeper from './components/apps/Minesweeper.vue';
+import DeviceManager from './components/apps/deviceManager/DeviceManager.vue';
 import Friends from './components/apps/friends/Friends.vue';
 
   export type WindowType = {
@@ -79,6 +80,7 @@ import Friends from './components/apps/friends/Friends.vue';
     minw:  number;
     minh?: number;
     inith?: number;
+    initx?: number;
     cont:  Component;
     resizable?: boolean;
   }
@@ -127,8 +129,12 @@ import Friends from './components/apps/friends/Friends.vue';
       id:     "skills",
       image : "/desktopIcons/skills.png",
       title : "Skills",
-      minw :  308,
-      cont :  Skills,
+      minw :  320,
+      minh :  320,
+      inith : 520,
+      initx : 150,
+      cont :  DeviceManager,
+      resizable : true,
     },
     {
       id:     "friends",

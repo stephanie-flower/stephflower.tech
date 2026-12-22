@@ -20,7 +20,7 @@ const { copy, copied } = useClipboard({ source: embedCode, copiedDuring: 2000, l
         <table>
             <tr>
                 <th>
-                    <img src="https://web.archive.org/web/20090829101745/http://geocities.com/viethouston2002/home_files/cat.gif" />
+                    <img src="/contact/cat.gif" />
                 </th>
             </tr>
             <tr>
@@ -66,7 +66,7 @@ const { copy, copied } = useClipboard({ source: embedCode, copiedDuring: 2000, l
 .page-content {
     border: 2px solid;
     border-style: inset;
-    background-image: url("https://web.archive.org/web/20091026110238/http://geocities.com/aznbutterfly3/bluestars2.gif");
+    background-image: url("/contact/stars.gif");
     height: 500px;
     color: pink;
 }
